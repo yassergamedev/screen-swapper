@@ -1,0 +1,3 @@
+-keep class com.screene.switcher.shizuku.ScreenSwitcherUserService { *; }
+-keep class com.screene.switcher.** { *; }
+-keep class rikka.shizuku.** { *; }

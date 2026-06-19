@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Screen Switcher</string>
+    <string name="tile_label">Swap Screens</string>
+    <string name="tile_ready">Ready</string>
+    <string name="tile_setup_required">Setup required</string>
+
+    <string name="setup_title">Screen Switcher</string>
+    <string name="setup_subtitle">Swap the top and bottom apps on your AYN Thor with one tap.</string>
+    <string name="setup_shizuku_title">Shizuku</string>
+    <string name="setup_displays_title">Displays</string>
+    <string name="setup_tile_title">Quick Settings tile</string>
+    <string name="setup_shizuku_stopped">Shizuku is not running. Open Shizuku and tap Start.</string>
+    <string name="setup_shizuku_ready">Shizuku is running and permission granted.</string>
+    <string name="setup_shizuku_needs_permission">Shizuku is running. Grant permission below.</string>
+    <string name="setup_tile_hint">Pull down Quick Settings, tap Edit, and add \"Swap Screens\".</string>
+    <string name="btn_grant_shizuku">Grant Shizuku permission</string>
+    <string name="btn_open_shizuku">Open Shizuku</string>
+    <string name="btn_battery">Disable battery optimization</string>
+    <string name="btn_test_swap">Test swap now</string>
+
+    <string name="displays_not_found">Could not detect two displays on this device.</string>
+    <string name="displays_found">Top display: %1$d, Bottom display: %2$d</string>
+
+    <string name="swap_success">Screens swapped</string>
+    <string name="swap_no_displays">No dual displays found</string>
+    <string name="swap_top_empty">Nothing to swap — top screen has no app</string>
+    <string name="swap_bottom_empty">Nothing to swap — bottom screen has no app</string>
+    <string name="swap_same_task">Same app on both screens</string>
+    <string name="swap_shizuku_not_ready">Shizuku not ready — open the app to finish setup</string>
+    <string name="swap_shizuku_denied">Shizuku permission denied</string>
+    <string name="swap_error">Swap failed</string>
+    <string name="swap_in_progress">Swapping screens…</string>
+    <string name="notification_channel_name">Screen Switcher</string>
+
+    <string name="setup_buttons_title">Button shortcuts</string>
+    <string name="setup_buttons_ready">Accessibility enabled. Press a combo to swap:\n%1$s</string>
+    <string name="setup_buttons_need_accessibility">Enable accessibility to use button combos:\n%1$s</string>
+    <string name="btn_enable_accessibility">Enable button detection</string>
+    <string name="btn_manage_combos">Manage button combos</string>
+    <string name="accessibility_service_label">Screen Switcher buttons</string>
+    <string name="accessibility_service_description">Detects Thor button combos (e.g. Start + Select) to swap the top and bottom screens. Does not read screen content.</string>
+    <string name="accessibility_enabled">Button detection is enabled.</string>
+    <string name="accessibility_disabled">Button detection is off — enable Screen Switcher in accessibility settings.</string>
+    <string name="combo_manage_title">Button combos</string>
+    <string name="combo_manage_subtitle">Hold the selected buttons together to swap screens. Default: Start + Select.</string>
+    <string name="combo_shortcuts_enabled">Button shortcuts enabled</string>
+    <string name="combo_active_list">Active combos</string>
+    <string name="combo_add_title">Add a combo</string>
+    <string name="btn_add_combo">Add combo</string>
+    <string name="btn_delete_combo">Delete</string>
+    <string name="combo_need_two_buttons">Pick at least two buttons for a combo.</string>
+    <string name="combo_added">Combo added.</string>
+</resources>

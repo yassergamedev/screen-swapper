@@ -1,0 +1,25 @@
+# Built outputs
+/build/
+app/build/
+.gradle/
+local.properties
+
+# IDE
+.idea/
+*.iml
+.DS_Store
+
+# Android
+*.apk
+*.aab
+captures/
+.externalNativeBuild/
+.cxx/
+
+# Local Gradle distribution (downloaded by setup-gradle.ps1)
+gradle/gradle-8.7-bin.zip
+
+# Local machine overrides (created by setup-gradle.ps1)
+gradle.properties.local
+.jdk/
+.gradle-home/
