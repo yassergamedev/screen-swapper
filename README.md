@@ -270,6 +270,14 @@ Quick Settings tile / Button combo
 
 ---
 
+## Support
+
+If Screen Switcher helps you out, optional tips are welcome:
+
+**[donatr.ee/d06d60](https://donatr.ee/d06d60/)** — USDT (TRC20, BEP20, ERC20) and other methods.
+
+---
+
 ## Contributing
 
 Issues and PRs welcome. Especially helpful: Thor-specific button keycodes, other dual-screen device testing, and swap reliability improvements.
