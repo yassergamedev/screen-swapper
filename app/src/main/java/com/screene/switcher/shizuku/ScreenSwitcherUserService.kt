@@ -66,6 +66,43 @@ class ScreenSwitcherUserService : IScreenSwitcherUserService.Stub() {
         }
     }
 
+    override fun toggleTopDisplayRotation(
+        displayCandidates: IntArray,
+        restore: Boolean,
+        targetRotation: Int,
+    ): Int {
+        lastError = null
+        if (displayCandidates.isEmpty()) {
+            lastError = "No display candidates"
+            return RotateCodes.DISPLAY_NOT_FOUND
+        }
+        return try {
+            val result = DisplayRotationController.apply(
+                displayCandidates = displayCandidates,
+                restore = restore,
+                targetRotation = targetRotation,
+            )
+            if (result.success) {
+                Log.i(
+                    TAG,
+                    if (restore) {
+                        "Restored rotation on display ${result.displayId}"
+                    } else {
+                        "Forced rotation $targetRotation on display ${result.displayId}"
+                    },
+                )
+                RotateCodes.SUCCESS
+            } else {
+                lastError = result.detail ?: "Rotation failed"
+                RotateCodes.ERROR
+            }
+        } catch (t: Throwable) {
+            Log.e(TAG, "toggleTopDisplayRotation failed", t)
+            lastError = t.message ?: t.javaClass.simpleName
+            RotateCodes.ERROR
+        }
+    }
+
     override fun getLastError(): String = lastError.orEmpty()
 
     override fun destroy() {
@@ -81,6 +118,12 @@ class ScreenSwitcherUserService : IScreenSwitcherUserService.Stub() {
         const val SHIZUKU_NOT_READY = 5
         const val SHIZUKU_DENIED = 6
         const val ERROR = 7
+    }
+
+    private object RotateCodes {
+        const val SUCCESS = 0
+        const val DISPLAY_NOT_FOUND = 1
+        const val ERROR = 2
     }
 
     companion object {

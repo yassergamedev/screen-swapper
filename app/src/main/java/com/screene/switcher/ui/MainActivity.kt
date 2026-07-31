@@ -13,6 +13,7 @@ import com.screene.switcher.display.DisplayHelper
 import com.screene.switcher.input.ButtonComboAccessibilityService
 import com.screene.switcher.input.ComboPreferences
 import com.screene.switcher.input.ThorButtons
+import com.screene.switcher.rotate.RotateResult
 import com.screene.switcher.shizuku.ShizukuServiceManager
 import com.screene.switcher.swap.SwapResult
 import rikka.shizuku.Shizuku
@@ -26,6 +27,7 @@ class MainActivity : AppCompatActivity() {
     private lateinit var btnOpenShizuku: MaterialButton
     private lateinit var btnBattery: MaterialButton
     private lateinit var btnTestSwap: MaterialButton
+    private lateinit var btnTestRotate: MaterialButton
     private lateinit var statusButtons: TextView
     private lateinit var btnManageCombos: MaterialButton
     private lateinit var btnEnableAccessibility: MaterialButton
@@ -46,6 +48,7 @@ class MainActivity : AppCompatActivity() {
         btnOpenShizuku = findViewById(R.id.btnOpenShizuku)
         btnBattery = findViewById(R.id.btnBattery)
         btnTestSwap = findViewById(R.id.btnTestSwap)
+        btnTestRotate = findViewById(R.id.btnTestRotate)
         statusButtons = findViewById(R.id.statusButtons)
         btnManageCombos = findViewById(R.id.btnManageCombos)
         btnEnableAccessibility = findViewById(R.id.btnEnableAccessibility)
@@ -56,11 +59,15 @@ class MainActivity : AppCompatActivity() {
         btnOpenShizuku.setOnClickListener { openShizuku() }
         btnBattery.setOnClickListener { requestBatteryExemption() }
         btnTestSwap.setOnClickListener { testSwap() }
+        btnTestRotate.setOnClickListener { testRotate() }
         btnManageCombos.setOnClickListener {
             startActivity(Intent(this, ComboManageActivity::class.java))
         }
         btnEnableAccessibility.setOnClickListener {
             ButtonComboAccessibilityService.openSettings(this)
+        }
+        findViewById<MaterialButton>(R.id.btnSupportMe).setOnClickListener {
+            startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(getString(R.string.support_url))))
         }
 
         Shizuku.addBinderReceivedListenerSticky { refreshStatus() }
@@ -93,17 +100,21 @@ class MainActivity : AppCompatActivity() {
         statusTile.text = getString(R.string.setup_tile_hint)
 
         val combos = ComboPreferences.getCombos(this)
-        val comboText = combos.joinToString("\n") { "• ${ThorButtons.formatCombo(it)}" }
+        val rotateCombos = ComboPreferences.getRotateCombos(this)
+        val swapText = combos.joinToString("\n") { "• ${ThorButtons.formatCombo(it)}" }
+        val rotateText = rotateCombos.joinToString("\n") { "• ${ThorButtons.formatCombo(it)}" }
         statusButtons.text = if (ButtonComboAccessibilityService.isEnabled(this)) {
-            getString(R.string.setup_buttons_ready, comboText)
+            getString(R.string.setup_buttons_ready, swapText, rotateText)
         } else {
-            getString(R.string.setup_buttons_need_accessibility, comboText)
+            getString(R.string.setup_buttons_need_accessibility, swapText, rotateText)
         }
 
         btnShizukuPermission.visibility =
             if (shizukuRunning && !shizukuGranted) View.VISIBLE else View.GONE
         btnOpenShizuku.visibility = if (!shizukuRunning) View.VISIBLE else View.GONE
-        btnTestSwap.isEnabled = shizukuRunning && shizukuGranted
+        val shizukuReady = shizukuRunning && shizukuGranted
+        btnTestSwap.isEnabled = shizukuReady
+        btnTestRotate.isEnabled = shizukuReady
     }
 
     private fun openShizuku() {
@@ -123,6 +134,20 @@ class MainActivity : AppCompatActivity() {
         ShizukuServiceManager.swapDisplays(this) { result ->
             runOnUiThread {
                 val detail = SwapResult.lastErrorDetail
+                val message = if (detail.isNullOrBlank()) {
+                    getString(result.messageRes)
+                } else {
+                    getString(result.messageRes) + ": " + detail
+                }
+                android.widget.Toast.makeText(this, message, android.widget.Toast.LENGTH_LONG).show()
+            }
+        }
+    }
+
+    private fun testRotate() {
+        ShizukuServiceManager.toggleTopDisplayRotation(this) { result ->
+            runOnUiThread {
+                val detail = RotateResult.lastErrorDetail
                 val message = if (detail.isNullOrBlank()) {
                     getString(result.messageRes)
                 } else {

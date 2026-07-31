@@ -274,7 +274,8 @@ Quick Settings tile / Button combo
 
 If Screen Switcher helps you out, optional tips are welcome:
 
-**[donatr.ee/d06d60](https://donatr.ee/d06d60/)** — USDT (TRC20, BEP20, ERC20) and other methods.
+- **[Ko-fi](https://ko-fi.com/d06d60)** — Support me
+- **[donatr.ee/d06d60](https://donatr.ee/d06d60/)** — USDT (TRC20, BEP20, ERC20) and other methods.
 
 ---
 

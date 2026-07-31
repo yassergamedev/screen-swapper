@@ -10,6 +10,8 @@ import android.os.Looper
 import com.screene.switcher.BuildConfig
 import com.screene.switcher.IScreenSwitcherUserService
 import com.screene.switcher.display.DisplayHelper
+import com.screene.switcher.input.ComboPreferences
+import com.screene.switcher.rotate.RotateResult
 import com.screene.switcher.swap.SwapResult
 import rikka.shizuku.Shizuku
 
@@ -32,7 +34,7 @@ object ShizukuServiceManager {
         .daemon(false)
         .processNameSuffix("userservice")
         .debuggable(BuildConfig.DEBUG)
-        .version(1)
+        .version(2)
         .tag("ScreenSwitcherUserService")
 
     private val connection = object : ServiceConnection {
@@ -156,6 +158,51 @@ object ShizukuServiceManager {
             } catch (t: Throwable) {
                 SwapResult.lastErrorDetail = t.message
                 onResult(SwapResult.ERROR)
+            }
+        }
+    }
+
+    fun toggleTopDisplayRotation(context: Context, onResult: (RotateResult) -> Unit) {
+        val candidates = DisplayHelper.getRotationTargetDisplays(context)
+        if (candidates.isEmpty()) {
+            onResult(RotateResult.NO_DISPLAY)
+            return
+        }
+        if (!isShizukuRunning()) {
+            onResult(RotateResult.SHIZUKU_NOT_READY)
+            return
+        }
+        if (!hasShizukuPermission()) {
+            onResult(RotateResult.SHIZUKU_DENIED)
+            return
+        }
+
+        val rotationInfo = DisplayHelper.getTopDisplayRotation(context)
+        val restore = ComboPreferences.isTopRotated(context)
+        val targetRotation = rotationInfo?.alternateRotation ?: android.view.Surface.ROTATION_90
+
+        bind { bound ->
+            if (!bound) {
+                onResult(RotateResult.SHIZUKU_NOT_READY)
+                return@bind
+            }
+            val service = userService
+            if (service == null) {
+                onResult(RotateResult.SHIZUKU_NOT_READY)
+                return@bind
+            }
+            try {
+                val code = service.toggleTopDisplayRotation(candidates, restore, targetRotation)
+                val detail = service.lastError
+                RotateResult.lastErrorDetail = detail.takeIf { it.isNotBlank() }
+                val result = RotateResult.fromServiceCode(code, restore, detail)
+                if (result == RotateResult.SUCCESS || result == RotateResult.RESTORED) {
+                    ComboPreferences.setTopRotated(context, !restore)
+                }
+                onResult(result)
+            } catch (t: Throwable) {
+                RotateResult.lastErrorDetail = t.message
+                onResult(RotateResult.ERROR)
             }
         }
     }

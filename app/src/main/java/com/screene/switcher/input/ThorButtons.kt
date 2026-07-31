@@ -41,4 +41,9 @@ object ThorButtons {
         KeyEvent.KEYCODE_BUTTON_START,
         KeyEvent.KEYCODE_BUTTON_SELECT,
     )
+
+    val defaultRotateCombo: Set<Int> = setOf(
+        KeyEvent.KEYCODE_BUTTON_L1,
+        KeyEvent.KEYCODE_BUTTON_R1,
+    )
 }

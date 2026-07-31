@@ -3,6 +3,7 @@ package com.screene.switcher.input
 import android.accessibilityservice.AccessibilityService
 import android.view.KeyEvent
 import android.view.accessibility.AccessibilityEvent
+import com.screene.switcher.rotate.RotateTrigger
 import com.screene.switcher.swap.SwapTrigger
 
 class ButtonComboAccessibilityService : AccessibilityService() {
@@ -30,7 +31,11 @@ class ButtonComboAccessibilityService : AccessibilityService() {
         when (event.action) {
             KeyEvent.ACTION_DOWN -> {
                 pressedKeys.add(event.keyCode)
-                if (matchesAnyCombo(pressedKeys)) {
+                if (matchesAnyCombo(pressedKeys, getRotateCombos())) {
+                    RotateTrigger.triggerRotate(this)
+                    return true
+                }
+                if (matchesAnyCombo(pressedKeys, getCombos())) {
                     SwapTrigger.triggerSwap(this)
                     return true
                 }
@@ -54,8 +59,14 @@ class ButtonComboAccessibilityService : AccessibilityService() {
         }
     }
 
-    private fun matchesAnyCombo(currentlyPressed: Set<Int>): Boolean {
-        return getCombos().any { combo -> combo.all { it in currentlyPressed } }
+    private fun getRotateCombos(): List<Set<Int>> {
+        return cachedRotateCombos ?: ComboPreferences.getRotateCombos(this).also {
+            cachedRotateCombos = it
+        }
+    }
+
+    private fun matchesAnyCombo(currentlyPressed: Set<Int>, combos: List<Set<Int>>): Boolean {
+        return combos.any { combo -> combo.all { it in currentlyPressed } }
     }
 
     companion object {
@@ -63,10 +74,14 @@ class ButtonComboAccessibilityService : AccessibilityService() {
         private var cachedCombos: List<Set<Int>>? = null
 
         @Volatile
+        private var cachedRotateCombos: List<Set<Int>>? = null
+
+        @Volatile
         private var cachedShortcutsEnabled: Boolean? = null
 
         fun invalidateCache() {
             cachedCombos = null
+            cachedRotateCombos = null
             cachedShortcutsEnabled = null
         }
 

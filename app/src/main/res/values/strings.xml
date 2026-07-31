@@ -18,6 +18,16 @@
     <string name="btn_open_shizuku">Open Shizuku</string>
     <string name="btn_battery">Disable battery optimization</string>
     <string name="btn_test_swap">Test swap now</string>
+    <string name="btn_test_rotate">Test rotate top screen</string>
+    <string name="btn_support_me">Support me</string>
+    <string name="support_url" translatable="false">https://ko-fi.com/d06d60</string>
+
+    <string name="rotate_success">Top screen rotated</string>
+    <string name="rotate_restored">Top screen rotation restored</string>
+    <string name="rotate_no_display">Could not find a display to rotate</string>
+    <string name="rotate_error">Rotation failed</string>
+    <string name="rotate_in_progress">Rotating top screen…</string>
+    <string name="rotate_combo_subtitle">Toggle top screen 90° even when an app forces landscape. Default: L1 + R1. Press again to restore.</string>
 
     <string name="displays_not_found">Could not detect two displays on this device.</string>
     <string name="displays_found">Top display: %1$d, Bottom display: %2$d</string>
@@ -34,20 +44,25 @@
     <string name="notification_channel_name">Screen Switcher</string>
 
     <string name="setup_buttons_title">Button shortcuts</string>
-    <string name="setup_buttons_ready">Accessibility enabled. Press a combo to swap:\n%1$s</string>
-    <string name="setup_buttons_need_accessibility">Enable accessibility to use button combos:\n%1$s</string>
+    <string name="setup_buttons_ready">Accessibility enabled.\nSwap: %1$s\nRotate top: %2$s</string>
+    <string name="setup_buttons_need_accessibility">Enable accessibility to use button combos.\nSwap: %1$s\nRotate top: %2$s</string>
     <string name="btn_enable_accessibility">Enable button detection</string>
     <string name="btn_manage_combos">Manage button combos</string>
     <string name="accessibility_service_label">Screen Switcher buttons</string>
-    <string name="accessibility_service_description">Detects Thor button combos (e.g. Start + Select) to swap the top and bottom screens. Does not read screen content.</string>
+    <string name="accessibility_service_description">Detects Thor button combos to swap screens or force-rotate the top display. Does not read screen content.</string>
     <string name="accessibility_enabled">Button detection is enabled.</string>
     <string name="accessibility_disabled">Button detection is off — enable Screen Switcher in accessibility settings.</string>
     <string name="combo_manage_title">Button combos</string>
-    <string name="combo_manage_subtitle">Hold the selected buttons together to swap screens. Default: Start + Select.</string>
+    <string name="combo_manage_subtitle">Hold button combos to swap screens (default: Start + Select) or force-rotate the top screen (default: L1 + R1).</string>
     <string name="combo_shortcuts_enabled">Button shortcuts enabled</string>
+    <string name="combo_swap_list">Swap combos</string>
+    <string name="combo_rotate_list">Rotate top screen combos</string>
+    <string name="combo_add_swap_title">Add a swap combo</string>
+    <string name="combo_add_rotate_title">Add a rotate combo</string>
     <string name="combo_active_list">Active combos</string>
     <string name="combo_add_title">Add a combo</string>
-    <string name="btn_add_combo">Add combo</string>
+    <string name="btn_add_combo">Add swap combo</string>
+    <string name="btn_add_rotate_combo">Add rotate combo</string>
     <string name="btn_delete_combo">Delete</string>
     <string name="combo_need_two_buttons">Pick at least two buttons for a combo.</string>
     <string name="combo_added">Combo added.</string>
